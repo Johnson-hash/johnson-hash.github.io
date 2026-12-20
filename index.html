@@ -91,14 +91,14 @@ nav a:hover,nav a:focus-visible{background:#ffffff22;outline:none}
 <section id="about"><div class="wrap about">
 <div>
 <h2>About me</h2>
-<p>I am a rural development specialist, agricultural economist and rural livelihoods enthusiast. Since November 2022 I have been a doctoral researcher in the Department of Agricultural Policy at IAMO, working within the RuWell project.</p>
-<p>Before moving into research, I spent my early career with international non-governmental organisations, helping to design and implement rural livelihood programmes, first as an Agronomy Advisor with TechnoServe and later as a Livelihoods Officer with the Danish Refugee Council.</p>
+<p>I am a rural development specialist, agricultural economist and rural livelihoods enthusiast. Since November 2022 I have been a doctoral researcher in the Department of Agricultural Policy at IAMO, working within the RuWell project. I also co-teach a Master’s course on agricultural innovation at Martin Luther University Halle-Wittenberg.</p>
+<p>Before moving into research, I spent several years in Uganda putting rural development into practice: organising farmer cooperatives as a Field Officer with Ibero Uganda, running livelihood programmes as a Livelihoods Officer with the Danish Refugee Council, and leading farmer training as an Agronomy Advisor with TechnoServe.</p>
 <p>That fieldwork shapes my research today: I want to understand how rural people experience well-being, what keeps communities alive, and how policy can support them.</p>
 </div>
 <div class="facts">
 <div class="fact"><strong>IAMO</strong><span>Doctoral researcher, Halle (Saale), Germany, since 2022</span></div>
 <div class="fact"><strong>RuWell</strong><span>Rural well-being in transition: multidimensional drivers and effects on (im)mobility</span></div>
-<div class="fact"><strong>East Germany</strong><span>Geographic focus of my doctoral thesis</span></div>
+<div class="fact"><strong>Germany &amp; Southeast Europe</strong><span>Research focus on Germany, with fieldwork in Albania, Kosovo, Romania and Moldova</span></div>
 </div>
 </div></section>
 
@@ -125,11 +125,14 @@ nav a:hover,nav a:focus-visible{background:#ffffff22;outline:none}
 .dot{width:28px;height:28px;border-radius:50%;background:var(--wheat);border:5px solid var(--bg);box-shadow:0 0 0 2px var(--wheat)}
 .job h3{margin-bottom:.15em}
 .job .org{color:var(--acc);font-weight:600}
-.job p{margin:.4em 0 0;color:var(--soft)}
+.job ul{margin:.5em 0 0;padding-left:1.2em;color:var(--soft)}.job li{margin:.25em 0}.when{font-size:15px;color:var(--soft)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:20px}.roles .fact strong{font-size:20px}
 </style>
 <section id="experience"><div class="wrap">
 <h2>Experience</h2>
 <div class="tl" id="jobs"></div>
+<h3 style="margin-top:24px;font-size:26px">Teaching and academic service</h3>
+<div class="roles" id="roles"></div>
 </div></section>
 
 <style>
@@ -143,9 +146,13 @@ nav a:hover,nav a:focus-visible{background:#ffffff22;outline:none}
 .pub p{margin:0;color:var(--soft)}
 .pub .kind{display:inline-block;font-size:13px;font-weight:600;background:light-dark(#fbeac2,#3a2f12);color:light-dark(#6b4a07,#f2d58c);padding:2px 10px;border-radius:999px;margin-bottom:6px}
 @media(max-width:560px){.pub{grid-template-columns:1fr;gap:4px}}
+.btn.prof{background:var(--deep);color:#fff}
+.btn.prof:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 <section id="publications" class="pubs"><div class="wrap">
 <h2>Publications, talks and highlights</h2>
+<p>For my full and up-to-date list of publications, see my research profiles.</p>
+<div class="btns"><a class="btn prof" href="https://scholar.google.com/citations?user=hHfuWgYAAAAJ&amp;hl=en">Google Scholar</a><a class="btn prof" href="https://www.researchgate.net/profile/Johnson-Kansiime-2">ResearchGate</a></div>
 <div class="list" id="pubs"></div>
 </div></section>
 
@@ -170,7 +177,7 @@ footer{background:var(--deep);color:#cfdccf;padding:28px 0;font-size:15px}
 <dt>Email</dt><dd><a href="mailto:kansiime@iamo.de">kansiime@iamo.de</a></dd>
 <dt>Institution</dt><dd>Leibniz Institute of Agricultural Development in Transition Economies (IAMO)</dd>
 <dt>Address</dt><dd>Theodor-Lieser-Str. 2, 06120 Halle (Saale), Germany</dd>
-<dt>Profile</dt><dd><a href="https://www.iamo.de/en/institute/staff/details/kansiime/">IAMO staff page</a></dd>
+<dt>Profiles</dt><dd><a href="https://www.iamo.de/en/institute/staff/details/kansiime/">IAMO staff page</a> · <a href="https://scholar.google.com/citations?user=hHfuWgYAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Johnson-Kansiime-2">ResearchGate</a> · <a href="https://www.linkedin.com/in/johnson-kansiime-996427146/">LinkedIn</a></dd>
 <button class="copy" id="copy" type="button">Copy email address</button>
 </dl>
 </div></section>
@@ -193,17 +200,46 @@ const areas=[
 document.getElementById('areas').innerHTML=areas.map(([i,t,d])=>`<div class="area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const jobs=[
-['Doctoral Researcher','Leibniz Institute of Agricultural Development in Transition Economies (IAMO)','Since November 2022','RuWell project, Department of Agricultural Policy. Doctoral thesis on rural well-being and (im)mobility with a focus on East Germany. Member of the organising team for IAMO Forum 2025.'],
-['Livelihoods Officer','Danish Refugee Council','Earlier career','Supported the design and implementation of rural livelihood programmes.'],
-['Agronomy Advisor','TechnoServe Inc.','Earlier career','Advised on agronomy as part of programmes to strengthen rural livelihoods.']];
-document.getElementById('jobs').innerHTML=jobs.map(([r,o,w,d])=>`<div class="job"><div class="dot"></div><div><h3>${r}</h3><div class="org">${o}</div><div>${w}</div><p>${d}</p></div></div>`).join('');
+['Doctoral Researcher, Junior Research Group RuWell','Leibniz Institute of Agricultural Development in Transition Economies (IAMO)','Nov 2022 – present · Halle (Saale), Germany',[
+'Pursuing my PhD in the RuWell project (Rural well-being in transition: multidimensional drivers and effects on (im)mobility), Department of Agricultural Policy.',
+'Developing a well-being index for rural areas and studying its links to rural depopulation, with a focus on Germany.',
+'Rural well-being research in Southeast Europe, including survey design and field research on quality of life and rural development in Albania, Kosovo, Romania and Moldova.',
+'Member of the organising team for IAMO Forum 2025.']],
+['Agronomy Advisor','TechnoServe','Mar 2019 – Sep 2019 · Mbarara, Uganda',[
+'Led direct project implementation, oversaw farmer trainings and supported project design.',
+'Planned the recruitment of farmer trainers and supervised and managed them.',
+'Supported monitoring and evaluation of project activities and impact evaluation.']],
+['Livelihoods Officer – Gender','Danish Refugee Council','Mar 2018 – Apr 2019 · Uganda',[
+'Implemented livelihood projects and supported project development and design.',
+'Coordinated stakeholders and provided technical backstopping to local partners and civil society organisations.',
+'Planned the recruitment of community-based extension workers and livelihoods assistants and managed them.',
+'Co-managed the ECHO 2018, UNHCR 2018 and UNHCR 2019 livelihoods budgets, monitoring commitments and spending.']],
+['Field Officer','Ibero Uganda Limited','May 2017 – Mar 2018 · Uganda',[
+'Set up and revived farmer cooperatives and coordinated coffee bulking among them.',
+'Introduced farmers to the company\u2019s cash and fertilizer loans and helped them use these to their benefit.',
+'Oversaw surveys and data collection for monitoring and evaluation, and reported to the project lead.',
+'Acted as focal person for field-level structures and district local government departments.']]];
+document.getElementById('jobs').innerHTML=jobs.map(([r,o,w,d])=>`<div class="job"><div class="dot"></div><div><h3>${r}</h3><div class="org">${o}</div><div class="when">${w}</div><ul>${d.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+const roles=[
+['Teaching','Co-teacher of the Master\u2019s course \u201cAgricultural Innovations: Selected economic and sociological perspectives on sustainable innovations\u201d at Martin Luther University Halle-Wittenberg (MLU).'],
+['Doctoral Researchers Council','Member, IAMO.'],
+['Leibniz PhD Network','Member of the Working Group Survey; formerly Section B Spokesperson on the Steering Committee.']];
+document.getElementById('roles').innerHTML=roles.map(([t,d])=>`<div class="fact"><strong>${t}</strong><span>${d}</span></div>`).join('');
 
 const pubs=[
 ['2026','Journal article','Operationalizing Sen\u2019s capability approach using Bayesian item response theory','Beadle, B., Kansiime, J. and Jantsch, A. Social Indicators Research 183 (2).'],
 ['2026','Talk','Using the Index of Well-being to Understand Individual Rural Staying Intentions: Insights from Four Southeast European Countries','IAMO doctoral seminar, Halle (Saale), 3 February 2026.'],
 ['2025','Journal article','A struggle for take-off: Farmers\u2019 perspectives on Rwanda\u2019s mushroom industry','Ndayisaba, F., Kansiime, J. and Teuber, R. Agricultural and Food Economics 13 (1).'],
+['2025','Article','Rural roots and routes: Navigating complexities of well-being, immobility, and migration','Jantsch, A., Arapi-Gjini, A., Djanibekov, N., Dufhues, T., Hermans, K., Kansiime, J., M\u00f6llers, J., Pinkow-L\u00e4pple, J. and Shala, A. IAMO Annual 2025. Also published in German as \u201cL\u00e4ndliche Wurzeln und Wege \u2013 das komplexe Spannungsfeld von Wohlbefinden, Immobilit\u00e4t und Migration\u201d.'],
+['2025','Talk','Re-imagining aggregate well-being: A novel approach with the Index of Well-being (IoW)','IAMO Forum 2025 \u2013 Rural Roots and Routes: Navigating Complexities of Quality of Life, Immobility, and Migration, Halle (Saale).'],
+['2025','Talk','Rural residents\u2019 well-being capability: Empirical analysis using Bayesian item response theory','Conference presentation, 2025.'],
+['2025','Talk','Revitalising regional well-being: A novel approach with the Index of Well-being (IoW)','Halle (Saale), Germany, 8 January 2025.'],
 ['2025','Event','IAMO Forum 2025','Member of the organising team.'],
-['2024','Award','DAAD travel grant','Awarded to attend the International Society for Quality-of-Life Studies (ISQOLS) conference in Malaysia, June 2024.']];
+['2024','Journal article','Future research directions for understanding the interconnections between climate change, water scarcity, and mobility in rural Central Asia','Hermans, K., Djanibekov, N., Abdullaev, I. et al., including Kansiime, J. Climate and Development.'],
+['2024','Award','DAAD travel grant','Awarded to attend the International Society for Quality-of-Life Studies (ISQOLS) conference in Malaysia, June 2024.'],
+['2023','Thesis','Linking farm typologies, household wealth and food security: An assessment of subsistence smallholder farmers in Burundi','Master of Science in Rural Development thesis, November 2023.'],
+['2023','Talk','The multidimensional drivers of well-being and the (im)mobility decisions of rural residents: Empirical evidence from Germany','Conference presentation, 2023.']];
 document.getElementById('pubs').innerHTML=pubs.map(([y,k,t,d])=>`<div class="pub"><div class="yr">${y}</div><div><span class="kind">${k}</span><h3>${t}</h3><p>${d}</p></div></div>`).join('');
 
 document.getElementById('yr').textContent=new Date().getFullYear();
