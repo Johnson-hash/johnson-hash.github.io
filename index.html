@@ -32,7 +32,7 @@ nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;white-
 nav a:hover,nav a:focus-visible{background:#ffffff22;outline:none}
 </style>
 <nav><div class="wrap"><b>Johnson Kansiime</b><div>
-<a href="#about">About</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#contact">Contact</a>
+<a href="#about">About</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
 </div></div></nav>
 
 <style>
@@ -146,14 +146,31 @@ nav a:hover,nav a:focus-visible{background:#ffffff22;outline:none}
 .pub p{margin:0;color:var(--soft)}
 .pub .kind{display:inline-block;font-size:13px;font-weight:600;background:light-dark(#fbeac2,#3a2f12);color:light-dark(#6b4a07,#f2d58c);padding:2px 10px;border-radius:999px;margin-bottom:6px}
 @media(max-width:560px){.pub{grid-template-columns:1fr;gap:4px}}
+.sub{font-size:24px;margin:40px 0 0}
 .btn.prof{background:var(--deep);color:#fff}
 .btn.prof:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 <section id="publications" class="pubs"><div class="wrap">
-<h2>Publications, talks and highlights</h2>
+<h2>Publications and talks</h2>
 <p>For my full and up-to-date list of publications, see my research profiles.</p>
 <div class="btns"><a class="btn prof" href="https://scholar.google.com/citations?user=hHfuWgYAAAAJ&amp;hl=en">Google Scholar</a><a class="btn prof" href="https://www.researchgate.net/profile/Johnson-Kansiime-2">ResearchGate</a></div>
+<h3 class="sub">Peer-reviewed journal articles</h3>
+<div class="list" id="peer"></div>
+<h3 class="sub">Other publications</h3>
 <div class="list" id="pubs"></div>
+<h3 class="sub">Talks and posters</h3>
+<div class="list" id="talks"></div>
+</div></section>
+
+<style>
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:24px}
+.award{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;background:var(--deep);color:#fff;border-radius:16px;padding:22px}
+.award .yr{font-family:Archivo;font-weight:800;font-size:22px;background:var(--wheat);color:#1d2a12;border-radius:12px;padding:8px 12px}
+.award h3{color:#fff;margin-bottom:.15em}.award .org{color:var(--wheat);font-weight:600}.award p{margin:.4em 0 0;color:#dfeadf}
+</style>
+<section id="awards"><div class="wrap">
+<h2>Awards and grants</h2>
+<div class="awards" id="awardlist"></div>
 </div></section>
 
 <style>
@@ -224,23 +241,34 @@ document.getElementById('jobs').innerHTML=jobs.map(([r,o,w,d])=>`<div class="job
 const roles=[
 ['Teaching','Co-teacher of the Master\u2019s course \u201cAgricultural Innovations: Selected economic and sociological perspectives on sustainable innovations\u201d at Martin Luther University Halle-Wittenberg (MLU).'],
 ['Doctoral Researchers Council','Member, IAMO.'],
-['Leibniz PhD Network','Member of the Working Group Survey; formerly Section B Spokesperson on the Steering Committee.']];
+['Leibniz PhD Network','Member of the Working Group Survey; formerly Section B Spokesperson on the Steering Committee.'],
+['IAMO Forum 2025','Member of the organising team.']];
+
+const awards=[
+['2024','DAAD travel grant','German Academic Exchange Service (DAAD)','Awarded to attend the International Society for Quality-of-Life Studies (ISQOLS) conference in Malaysia, June 2024.'],
+['2023','First Prize, ISQOLS Best Poster Awards','International Society for Quality-of-Life Studies (ISQOLS)','Awarded for my first-ever poster, \u201cThe multidimensional drivers of well-being and the (im)mobility decisions of rural residents: Empirical evidence from Germany\u201d, at the ISQOLS 2023 Annual Conference.']];
+document.getElementById("awardlist").innerHTML=awards.map(([y,t,o,d])=>`<div class="award"><div class="yr">${y}</div><div><h3>${t}</h3><div class="org">${o}</div><p>${d}</p></div></div>`).join('');
 document.getElementById('roles').innerHTML=roles.map(([t,d])=>`<div class="fact"><strong>${t}</strong><span>${d}</span></div>`).join('');
 
 const pubs=[
 ['2026','Journal article','Operationalizing Sen\u2019s capability approach using Bayesian item response theory','Beadle, B., Kansiime, J. and Jantsch, A. Social Indicators Research 183 (2).'],
 ['2026','Talk','Using the Index of Well-being to Understand Individual Rural Staying Intentions: Insights from Four Southeast European Countries','IAMO doctoral seminar, Halle (Saale), 3 February 2026.'],
 ['2025','Journal article','A struggle for take-off: Farmers\u2019 perspectives on Rwanda\u2019s mushroom industry','Ndayisaba, F., Kansiime, J. and Teuber, R. Agricultural and Food Economics 13 (1).'],
-['2025','Article','Rural roots and routes: Navigating complexities of well-being, immobility, and migration','Jantsch, A., Arapi-Gjini, A., Djanibekov, N., Dufhues, T., Hermans, K., Kansiime, J., M\u00f6llers, J., Pinkow-L\u00e4pple, J. and Shala, A. IAMO Annual 2025. Also published in German as \u201cL\u00e4ndliche Wurzeln und Wege \u2013 das komplexe Spannungsfeld von Wohlbefinden, Immobilit\u00e4t und Migration\u201d.'],
+['2025','Article (non-peer-reviewed)','Rural roots and routes: Navigating complexities of well-being, immobility, and migration','Jantsch, A., Arapi-Gjini, A., Djanibekov, N., Dufhues, T., Hermans, K., Kansiime, J., M\u00f6llers, J., Pinkow-L\u00e4pple, J. and Shala, A. IAMO Annual 2025. Also published in German as \u201cL\u00e4ndliche Wurzeln und Wege \u2013 das komplexe Spannungsfeld von Wohlbefinden, Immobilit\u00e4t und Migration\u201d.'],
+['2025','Talk','Aggregate well-being without theory and equality? Stop right there!','23rd Annual Conference of the International Society for Quality-of-Life Studies (ISQOLS), \u201cRedefining Progress: Achieving Sustainable Well-Being for All\u201d, Luxembourg, 21\u201325 July 2025.'],
+['2025','Talk','Multidimensional well-being in rural areas during times of transition: A descriptive glance at four Southeast European countries','Conference presentation, 2025.'],
 ['2025','Talk','Re-imagining aggregate well-being: A novel approach with the Index of Well-being (IoW)','IAMO Forum 2025 \u2013 Rural Roots and Routes: Navigating Complexities of Quality of Life, Immobility, and Migration, Halle (Saale).'],
 ['2025','Talk','Rural residents\u2019 well-being capability: Empirical analysis using Bayesian item response theory','Conference presentation, 2025.'],
 ['2025','Talk','Revitalising regional well-being: A novel approach with the Index of Well-being (IoW)','Halle (Saale), Germany, 8 January 2025.'],
-['2025','Event','IAMO Forum 2025','Member of the organising team.'],
 ['2024','Journal article','Future research directions for understanding the interconnections between climate change, water scarcity, and mobility in rural Central Asia','Hermans, K., Djanibekov, N., Abdullaev, I. et al., including Kansiime, J. Climate and Development.'],
-['2024','Award','DAAD travel grant','Awarded to attend the International Society for Quality-of-Life Studies (ISQOLS) conference in Malaysia, June 2024.'],
+['2023','Report','Being a doctoral researcher in the Leibniz Association: 2021 Leibniz PhD Network survey report','Delgado-Osorio, X., Gierke, M., Jaen, J., Kansiime, J., Lonken, D., P\u00e9rez-Bosch Quesada, E., Ramachandran, K., Rizzi, T. and Saxena, P. Leibniz PhD Network. DOI: 10.13140/RG.2.2.29723.44320'],
 ['2023','Thesis','Linking farm typologies, household wealth and food security: An assessment of subsistence smallholder farmers in Burundi','Master of Science in Rural Development thesis, November 2023.'],
-['2023','Talk','The multidimensional drivers of well-being and the (im)mobility decisions of rural residents: Empirical evidence from Germany','Conference presentation, 2023.']];
-document.getElementById('pubs').innerHTML=pubs.map(([y,k,t,d])=>`<div class="pub"><div class="yr">${y}</div><div><span class="kind">${k}</span><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+['2023','Poster','The multidimensional drivers of well-being and the (im)mobility decisions of rural residents: Empirical evidence from Germany','ISQOLS 2023 Annual Conference. Winner of the First Prize, ISQOLS 2023 Best Poster Awards.']];
+const card=([y,k,t,d])=>`<div class="pub"><div class="yr">${y}</div><div><span class="kind">${k}</span><h3>${t}</h3><p>${d}</p></div></div>`;
+document.getElementById('peer').innerHTML=pubs.filter(x=>x[1]==='Journal article').map(card).join('');
+const tp=x=>x[1]==='Talk'||x[1]==='Poster';
+document.getElementById('talks').innerHTML=pubs.filter(tp).map(card).join('');
+document.getElementById('pubs').innerHTML=pubs.filter(x=>x[1]!=='Journal article'&&!tp(x)).map(([y,k,t,d])=>`<div class="pub"><div class="yr">${y}</div><div><span class="kind">${k}</span><h3>${t}</h3><p>${d}</p></div></div>`).join('');
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 const b=document.getElementById('copy');
